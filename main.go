@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// Membership — абонемент (наша первая сущность)
+// Membership — абонемент cущность 1
 type Membership struct {
 	ID     int
 	Name   string
@@ -23,14 +23,14 @@ const dataFile = "data.json"
 var memberships []Membership
 var nextID = 1
 
-// loadMemberships читает абонементы из файла, если он есть
+// loadMemberships прочитка абонементов из файла
 func loadMemberships() {
 	data, err := os.ReadFile(dataFile)
 	if err != nil {
-		return // файла ещё нет — начинаем с пустого списка
-	}
-	_ = json.Unmarshal(data, &memberships)
-	// восстанавливаем счётчик ID, чтобы новые не совпадали со старыми
+		return /
+	}// если файла нет читаеем с пустого спика
+	_ = json.Unmarshal(data, &memberships)// восстанавливаем счётчик ID, чтобы новые не совпадали со старыми
+
 	for _, m := range memberships {
 		if m.ID >= nextID {
 			nextID = m.ID + 1
